@@ -1,0 +1,321 @@
+body {
+    background-color: #1a1a2e;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.panel-derecho {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 100;
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.marcador-superior {
+    background-color: #16213e;
+    padding: 15px;
+    text-align: center;
+    border-bottom: 2px solid #0f3460;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.zona-juego {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.tapete {
+    width: 800px;
+    height: 400px;
+    background-color: #0b6623;
+    border-radius: 200px;
+    border: 12px solid #5c4033;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6), 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: visible;
+}
+
+.centro-mesa {
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    width: 350px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.texto-bote {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px black;
+}
+
+.asiento-jugador {
+    position: absolute;
+    bottom: -30px;
+    background-color: #222;
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 8px 15px;
+    text-align: center;
+    min-width: 150px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.nombre-jugador {
+    font-weight: bold;
+    margin: 0 0 5px 0;
+}
+
+.fichas-jugador {
+    color: #ffd700;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.posicion-1, .position-1 {
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.posicion-2, .position-2 {
+    bottom: 30px;
+    left: -60px;
+}
+
+.posicion-3, .position-3 {
+    top: 30px;
+    left: -60px;
+}
+
+.posicion-4, .position-4 {
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.posicion-5, .position-5 {
+    top: 30px;
+    right: -60px;
+}
+
+.posicion-6, .position-6 {
+    bottom: 30px;
+    right: -60px;
+}
+
+.mi-asiento {
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.cartas-jugador {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 5px;
+    height: 65px;
+}
+
+.carta {
+    height: 60px;
+    width: auto;
+    border-radius: 4px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s;
+}
+
+.cartas-comunitarias {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.hueco-carta {
+    width: 45px;
+    height: 65px;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.separacion-extra {
+    margin-left: 8px;
+}
+
+.btn-empezar {
+    background: #2ecc71;
+    color: #000;
+    border: none;
+    padding: 14px 28px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btn-empezar:hover {
+    background: #27ae60;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .historial-panel {
+        position: fixed !important;
+        left: 5px !important;
+        bottom: 70px !important;
+        width: 200px !important;
+        height: 150px !important;
+        font-size: 0.75rem;
+    }
+    .turno-indicator {
+        position: absolute !important;
+        top: 70px !important;
+        left: 10px !important;
+        padding: 8px !important;
+        font-size: 0.8rem;
+    }
+    body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .marcador-superior {
+        padding: 10px;
+    }
+    .marcador-superior h2 {
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    .tapete {
+        width: 95vw;
+        height: 300px;
+        border-radius: 150px;
+        border-width: 6px;
+    }
+
+    .centro-mesa {
+        width: 200px;
+        height: 90px;
+    }
+
+    .centro-mesa img,
+    .centro-mesa .carta-img {
+        width: 40px !important;
+        height: auto;
+    }
+
+    .jugador-box div img[alt="Carta 1"],
+    .jugador-box div img[alt="Carta 2"],
+    .jugador-box div img[alt="Dorso"] {
+        width: 40px !important;
+    }
+
+    .jugador-box > div:first-child {
+        padding: 4px 8px !important;
+        min-width: 70px !important;
+        font-size: 0.75rem;
+    }
+    .jugador-box > div:first-child div:first-child {
+        font-size: 0.75rem !important;
+    }
+    .jugador-box > div:first-child div:last-child {
+        font-size: 0.7rem !important;
+    }
+    .jugador-box > div:first-child img,
+    .jugador-box > div:first-child div[style*="width: 30px"] {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    .position-2, .position-3 { left: -30px; }
+    .position-5, .position-6 { right: -30px; }
+    .position-1 { bottom: -40px; }
+    .position-4 { top: -40px; }
+
+    .panel-derecho {
+        position: fixed !important;
+        right: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+        transform: none !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 12px 12px 0 0;
+        padding: 10px;
+        gap: 8px;
+        width: 100%;
+    }
+    .panel-derecho form {
+        width: auto !important;
+    }
+    .panel-derecho button {
+        padding: 10px 14px !important;
+        font-size: 0.85rem !important;
+    }
+    .panel-derecho input[type="number"] {
+        width: 50px !important;
+        padding: 6px !important;
+    }
+
+    .zona-juego {
+        min-height: 60vh !important;
+        padding-bottom: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tapete {
+        width: 98vw;
+        height: 250px;
+        border-radius: 120px;
+    }
+    .centro-mesa {
+        width: 160px;
+        height: 70px;
+    }
+    .centro-mesa img,
+    .centro-mesa .carta-img {
+        width: 32px !important;
+    }
+    .jugador-box div img[alt="Carta 1"],
+    .jugador-box div img[alt="Carta 2"],
+    .jugador-box div img[alt="Dorso"] {
+        width: 30px !important;
+    }
+}
